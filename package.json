@@ -101,30 +101,36 @@
       }
     }
   },
+  "packageManager": "bun@1.5.0",
   "scripts": {
     "vscode:prepublish": "bun run package",
     "compile": "bun run check-types && bun run lint && bun esbuild.js",
-    "watch": "npm-run-all -p watch:*",
+    "watch": "bun run --parallel watch:esbuild watch:tsc",
     "watch:esbuild": "bun esbuild.js --watch",
     "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
     "package": "bun run check-types && bun run lint && bun esbuild.js --production",
     "compile-tests": "tsc -p . --outDir out",
     "watch-tests": "tsc -p . -w --outDir out",
-    "pretest": "bun run compile-tests && bun run compile && bun run lint",
+    "pretest": "bun run compile-tests && bun run compile",
     "check-types": "tsc --noEmit",
     "lint": "eslint src",
     "test": "vscode-test"
   },
+  "overrides": {
+    "glob": "^14.0.9",
+    "minimatch": "^11.0.28"
+  },
   "devDependencies": {
-    "@types/vscode": "^1.107.0",
+    "@types/vscode": "1.107.0",
     "@types/mocha": "^10.0.10",
     "@types/node": "22.x",
-    "typescript-eslint": "^8.56.1",
-    "eslint": "^9.39.3",
-    "esbuild": "^0.27.3",
-    "npm-run-all": "^4.1.5",
-    "typescript": "^5.9.3",
-    "@vscode/test-cli": "^0.0.12",
-    "@vscode/test-electron": "^2.5.2"
+    "typescript-eslint": "^8.77.0",
+    "eslint": "^10.17.0",
+    "esbuild": "^0.28.2",
+    "typescript": "~6.0.3",
+    "@vscode/test-cli": "^0.0.16",
+    "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "^4.1.1",
+    "ovsx": "^1.5.0"
   }
 }
