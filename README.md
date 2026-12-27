@@ -67,7 +67,7 @@ Here is a recommended configuration in `.vscode/settings.json` (assuming you mou
 
 ## 📋 Prerequisites
 
-You need the `runn` CLI installed on your machine.
+You need the `runn` CLI installed on your machine. VS Code must trust the workspace before the extension can run scenarios.
 
 ### Installation (macOS):
 ```bash
@@ -157,7 +157,7 @@ Docker コンテナ内の `runn` を使用してテストを実行したい場�
 
 ## 📋 前提条件 (Prerequisites)
 
-ローカルマシンに `runn` コマンドラインツールがインストールされている必要があります。
+ローカルマシンに `runn` コマンドラインツールがインストールされている必要があります。シナリオを実行するには、VS Code でワークスペースを信頼済みにしてください。
 
 ### インストール方法 (macOS):
 ```bash
