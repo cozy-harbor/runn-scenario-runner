@@ -13,40 +13,47 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          package-manager-cache: false
 
       - name: Setup Bun
-        uses: oven-sh/setup-bun@v1
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
-          bun-version: latest
+          bun-version-file: package.json
+
+      - name: Audit dependencies
+        run: bun audit
 
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      - name: Build and Package
-        run: bunx @vscode/vsce package
-
-      - name: Get Version
-        id: get_version
-        run: echo "VERSION=${GITHUB_REF#refs/tags/}" >> $GITHUB_OUTPUT
+      - name: Build and package
+        run: bun run vsce package --no-dependencies --out "$RUNNER_TEMP/"
 
       - name: Create Release and Upload Asset
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3.1.1
         with:
-          files: "*.vsix"
-          name: Release ${{ steps.get_version.outputs.VERSION }}
+          files: ${{ runner.temp }}/*.vsix
+          fail_on_unmatched_files: true
+          name: Release ${{ github.ref_name }}
           draft: false
           prerelease: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Publish to VS Code Marketplace
-        run: bunx @vscode/vsce publish -p ${{ secrets.VSCE_PAT }}
+        run: bun run vsce publish --packagePath "$RUNNER_TEMP"/*.vsix
         env:
           VSCE_PAT: ${{ secrets.VSCE_PAT }}
 
       - name: Publish to Open VSX
-        run: bunx ovsx publish *.vsix -p ${{ secrets.OVSX_PAT }}
+        run: bun run ovsx publish "$RUNNER_TEMP"/*.vsix
         env:
           OVSX_PAT: ${{ secrets.OVSX_PAT }}
-
